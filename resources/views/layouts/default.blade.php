@@ -11,7 +11,12 @@
     <div class="wrapper">
         <header class="header">
             <nav class="main-nav">
-                <a href="/"><img class="logo" src="{{ asset('images/RabbitTrack-logo.png') }}" alt="RabbitTrack logo"  width="835" height="810"/></a>
+                @auth
+                <a href="/welcome/user"><img class="logo" src="{{ asset('images/logo/RabbitTrack-logo.png') }}" alt="RabbitTrack logo"  width="835" height="810"/></a>
+                @endauth
+                @guest
+                <a href="/"><img class="logo" src="{{ asset('images/logo/RabbitTrack-logo.png') }}" alt="RabbitTrack logo"  width="835" height="810"/></a>
+                @endguest
                 <ul class="nav-links">
                     @yield('nav-links')
                     @auth
@@ -25,18 +30,20 @@
             </li>
             @endauth
             @guest
-            <li><a class="nav-link login-nav-btn" href="{{route('login')}}">Log in</a></li>
+            <li><a class="nav-link {{ Route::currentRouteName() == 'login' ? 'login-btn' : '' }}"  href="{{ route('login') }}">Log in</a></li>
             @endguest
         </ul>
     </nav>
         </header>
         <main class="main-content">
+            <body>
             <section class="section-hero">
                 @yield('hero')
             </section>
             <section class="section-features">
                 @yield('features')
             </section>
+            <body>
         </main>
         <footer class="footer-section ">
             <small>&copy; {{ date ('Y')}} All rights reserved</small>

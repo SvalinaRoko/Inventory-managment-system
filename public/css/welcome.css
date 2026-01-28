@@ -1,11 +1,6 @@
 .section-hero{
 margin-bottom: 0;
 }
-.heading-primary{
-    font-size: 24rem;
-    margin: 0 0 5rem 0 ;
-    text-wrap: wrap;
-}
 .heading-primary a{
     text-decoration: none;
 }

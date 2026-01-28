@@ -16,9 +16,9 @@ return new class extends Migration
             $table->string('name');
             $table->string('surname')->nullable();
             $table->string('email')->unique('email');
-            $table->boolean('is_registered')->nullable()->default(false);
             $table->string('password');
             $table->enum('role', ['user', 'admin'])->nullable()->default('user');
+            $table->timestamps(); 
         });
     }
 

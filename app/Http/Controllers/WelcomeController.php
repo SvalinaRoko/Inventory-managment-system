@@ -7,7 +7,10 @@ use Illuminate\Routing\Controller;
 class WelcomeController extends Controller
 {
     function welcome() {
-        return view('welcome.welcome');
+        return view('welcome.userWelcome');
+    }
+    function register(){
+        return view('register');
     }
     function login() {
         return view('login');

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Middleware;
 
 use Closure;
@@ -12,12 +11,23 @@ class AuthMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
+     * @return \Symfony\Component\HttpFoundation\Response
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(Auth::check()){
-        return redirect('/welcome/user');
+        if (Auth::check()) {
+            if ($request->is('login') || $request->is('/')) {
+                return redirect('/welcome/user');
+            }
+            if ($request->is('/')) {
+                return redirect()->route('auth');
+            }
+        } else {
+            if ($request->is('products*','suppliers*')) {
+                return redirect('/login');
+            }
         }
         return $next($request);
     }

@@ -6,9 +6,8 @@ CREATE TABLE IF NOT EXISTS users (
     name VARCHAR(255) NOT NULL,
     surname VARCHAR(255),
     email VARCHAR(255) NOT NULL UNIQUE,
-    is_registered BOOLEAN DEFAULT FALSE,
     password VARCHAR(255) NOT NULL,
-    role ENUM('user','admin') DEFAULT 'user',
+    role ENUM('guest','admin') DEFAULT 'guest',
     PRIMARY KEY (id) 
 );
 
@@ -44,6 +43,10 @@ CREATE TABLE IF NOT EXISTS products (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
+DELETE FROM Users;
+TRUNCATE TABLE Users;
+-- Reset auto increment
+ALTER TABLE Users AUTO_INCREMENT = 0; 
 
 
 

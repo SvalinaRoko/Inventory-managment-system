@@ -1,27 +1,23 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Http\Requests\LoginUserRequest;
+use App\Http\Requests\RegisterUserRequest;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    function loggedin() {
-        return view('welcome.loggedin');
+    function loggedIn() {
+        return view('welcome.authWelcome');
     }
 
-    public function process (Request $request) {
-        $credentials = $request->validate([
-            'email' => "required|email|max:40",
-            'password' => "required"
-        ],
-        [
-            "email.required"=>"Please enter your email",
-            "email.email" => "Please enter a valid email address",
-            "email.max"=>"You have reached maximum number of characters",
-            "password.required"=>"Please enter a password"
-          ]);
+    public function process (LoginUserRequest $request) {
+      $credentials = $request->only('email', 'password');
 
           if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
@@ -49,5 +45,18 @@ class AuthController extends Controller
 
         return view('dashboard',compact('name'));
 
+      }
+
+      public function create(RegisterUserRequest $request){
+        $user = User::create([
+          'name'=>$request['name'],
+          'surname'=>$request['surname'],
+          'email'=>$request['email'],
+          'password'=>Hash::make($request['password'])
+        ]);
+
+        Auth::login($user);
+
+        return redirect('welcome/user');
       }
 }

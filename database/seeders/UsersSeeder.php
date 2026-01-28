@@ -22,11 +22,25 @@ class UsersSeeder extends Seeder
         //     'role' => 'admin'
         // ]);
 
-        DB::table('users')->insert([
-            'name' => 'Matoko',
-            'surname' => 'Manchone',
-            'email' => 'm@m.com',
-            'is_registered' => true,
+        // DB::table('users')->insert([
+        //     'name' => 'Matoko',
+        //     'surname' => 'Manchone',
+        //     'email' => 'm@m.com',
+        //     'is_registered' => true,
+        //     'password' => bcrypt(1234),
+        // ]);
+
+        // DB::table('users')->insert([
+        //     'name' => 'User',
+        //     'surname' => 'User',
+        //     'email' => 'u@u.com',
+        //     'password' => bcrypt(1234),
+        //     'role' => 'admin',
+        // ]);
+                DB::table('users')->insert([
+            'name' => 'Sime',
+            'surname' => 'User',
+            'email' => 's@u.com',
             'password' => bcrypt(1234),
         ]);
     }

@@ -14,11 +14,14 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name');
-            $table->string('description', 1000)->nullable();
+            $table->text('description', 1000)->nullable();
             $table->integer('quantity')->default(0);
-            $table->decimal('price', 10);
-            $table->timestamp('created_at')->nullable()->useCurrent();
-            $table->timestamp('updated_at')->useCurrentOnUpdate()->nullable()->useCurrent();
+            $table->decimal('price', 10, 2);
+            $table->integer('code')->default(0);
+            // $table->string('size')->default('No size');
+            $table->timestamp('created_at')->useCurrent(); 
+            $table->timestamp('updated_at')->useCurrentOnUpdate();
+            $table->unsignedInteger('size_id')->nullable()->index('size_id');
             $table->unsignedInteger('category_id')->nullable()->index('category_id');
             $table->unsignedInteger('supplier_id')->nullable()->index('supplier_id');
             $table->unsignedInteger('user_id')->nullable()->index('user_id');

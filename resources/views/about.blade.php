@@ -4,15 +4,22 @@
 
 @push('styles')
 <link href="{{ asset('css/about.css')}}" rel="stylesheet">  
+<link href="{{ asset('css/defaults.css')}}" rel="stylesheet">
 @endpush
 
 @section('nav-links')
 
 @auth
-<li><a class="nav-link" href="{{route('loggedin')}}">Home</a></li>
+<li><a class="nav-link" href="{{route('auth')}}">Home</a></li>
+<li><a class="nav-link" href="{{route('products')}}">Products</a></li>
+<li><a class="nav-link" href="{{route('product.create')}}">Create product</a></li>
+@can('admin')
+<li><a class="nav-link" href="{{route('suppliers')}}">Suppliers</a></li>
+@endcan
 @endauth
 @guest
 <li><a class="nav-link" href="{{route('welcome')}}">Home</a></li>
+<li><a class="nav-link" href="{{route('register')}}">Register</a></li>
 @endguest
 
 @endsection
@@ -82,9 +89,6 @@
 <div class="misson-container">
 <h3 class="heading-tertiary">Our misson</h3>
 <p class="about-text">We exist to take the chaos out of inventory. No more second-guessing, no more missing stock, no more clunky software. Just fast, reliable, transparent inventory management—so you can focus on growing your business.</p>
+<span class="about-text">RabbitTrack — Know what you have, control what you need.</span>
 </div>
-<span class="catchphrase about-text">RabbitTrack — Know what you have. Control what you need.</span>
-<footer class="about-footer ">
-        <small>&copy; {{ date ('Y')}} All rights reserved</small>
-</footer>
 @endsection

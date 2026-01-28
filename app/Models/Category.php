@@ -10,7 +10,7 @@ class Category extends Model
         'name',
     ];
 
-    public function category(){
-        return $this->hasOne(Product::class);
+    public function categories(){
+        return $this->hasMany(Product::class);
     }
 }

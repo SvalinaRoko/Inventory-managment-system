@@ -5,10 +5,6 @@
 .header{
     margin-bottom: 10rem;
 }
-.heading-secondary{
-    text-align: center;
-    font-size: 10rem;
-}
 .login-form{
     max-width: 140rem;
     min-height: auto;
@@ -34,30 +30,4 @@ input{
     font-weight: 600;
     font-size: 2rem;
     border: #333 solid 1px;
-}
-.login-submit-btn{
-    justify-self: center;
-    align-self: center;
-    grid-column: 1/span 2;
-    padding: 1rem;
-    width: 6em;
-    background-color: #333;
-    border: #333 solid 3px;
-    cursor: pointer;
-    color:bisque;
-    letter-spacing: 0.3rem;
-    font-size: 2rem;
-    text-align: center;
-    font-weight: 600;
-    transition: all 500ms;
-}
-.login-submit-btn:hover,
-.login-submit-btn:active{
-    background-color: bisque;
-    color: #333;
-    border: #333 solid 3px;
-    font-weight: 600;
-}
-.login-nav-btn{
-    display: none;
 }
